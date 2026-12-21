@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>beltM1N3R — seam-running through rock that pushes back</title>
+<meta name="description" content="beltM1N3R is an industrial-mythic extraction game from theCR8Fconclave. As a seam-runner you cut routes through unstable, reactive mineral bodies — read, cut, exploit, risk, escape.">
+<meta name="theme-color" content="#060504">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23060504'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23c96f3b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23c96f3b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'SoftwareTester7';src:url('assets/fonts/SoftwareTester7.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'GoldenGirdle';src:url('assets/fonts/GoldenGirdle.otf') format('opentype');font-display:swap}
+@font-face{font-family:'Satoshi';src:url('assets/fonts/Satoshi-Variable.woff2') format('woff2');font-weight:300 900;font-display:swap}
+:root{
+  --ground:#060504;
+  --ground-2:#0b0908;
+  --glass:rgba(20,15,12,.72);
+  --line:rgba(233,201,166,.16);
+  --ink:#f2e9dd;
+  --muted:rgba(233,220,199,.58);
+  --faint:rgba(233,220,199,.38);
+  --accent:#c96f3b;
+  --accent-soft:#e0a266;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:'Satoshi',system-ui,sans-serif;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 85% -5%,rgba(201,111,59,.10),transparent 60%),
+    radial-gradient(ellipse 70% 50% at 8% 108%,rgba(201,111,59,.06),transparent 60%),
+    linear-gradient(180deg,#060504 0%,#0b0908 55%,#060504 100%);
+  min-height:100vh;
+}
+::selection{background:rgba(201,111,59,.4)}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(6,5,4,.78);
+  border-bottom:1px solid var(--line);
+}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.brand b{color:var(--ink);font-weight:800}
+.brand .core{font-family:'GoldenGirdle',serif;font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--accent-soft)}
+.state-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:9px;font-weight:720;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-soft);
+  border:1px solid var(--line);padding:8px 13px;background:var(--glass);
+}
+.state-chip i{width:6px;height:6px;background:var(--accent);transform:rotate(45deg);box-shadow:0 0 12px rgba(201,111,59,.8)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(44px,7vw,84px) 0 0}
+.kicker{font-size:10px;font-weight:720;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-soft);margin:0 0 18px}
+.kicker::before{content:"";display:inline-block;width:30px;height:1px;background:var(--accent);vertical-align:middle;margin-right:13px}
+h1{
+  font-family:'SoftwareTester7',monospace;
+  font-size:clamp(52px,10.5vw,124px);
+  line-height:.94;font-weight:400;letter-spacing:-.01em;margin:0;
+}
+h1 .ember{color:var(--accent);text-shadow:0 0 34px rgba(201,111,59,.35)}
+.lede{
+  margin:26px 0 0;max-width:640px;
+  font-size:clamp(17px,2vw,21px);line-height:1.55;font-weight:450;color:var(--ink);
+}
+.lede span{color:var(--muted)}
+.spec-strip{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:34px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.spec{padding:16px 26px 16px 0;margin-right:26px;border-right:1px solid var(--line);padding-right:26px}
+.spec:last-child{border-right:0}
+.spec small{display:block;font-size:8.5px;font-weight:720;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.spec strong{font-size:14.5px;font-weight:600;letter-spacing:.01em}
+
+/* ---------- plates ---------- */
+.plate{margin:clamp(40px,6vw,64px) 0 0}
+.plate figure{margin:0}
+.plate .frame{
+  position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0806;
+  clip-path:polygon(26px 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%,0 26px);
+  filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 26%,transparent)) drop-shadow(0 24px 48px rgba(0,0,0,.55));
+}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88) contrast(1.05) brightness(.92)}
+.plate figcaption{
+  display:flex;align-items:center;gap:12px;margin-top:16px;
+  font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+}
+.plate figcaption::before{content:"";width:26px;height:1px;background:var(--accent);flex:none}
+.plate figcaption b{color:var(--accent-soft);font-weight:700}
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,8vw,96px) 0 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-head h2{
+  font-family:'SoftwareTester7',monospace;font-weight:400;
+  font-size:clamp(28px,4.4vw,44px);line-height:1;margin:0;letter-spacing:-.01em;
+}
+.sec-head .no{font-size:10px;font-weight:720;letter-spacing:.22em;color:var(--accent)}
+.sec-sub{max-width:620px;color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 36px}
+
+/* the run */
+.verbs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.verb{
+  padding:26px 22px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);
+}
+.verb .step{font-size:9px;font-weight:720;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+.verb h3{
+  font-family:'SoftwareTester7',monospace;font-weight:400;font-size:clamp(21px,2.4vw,27px);
+  margin:14px 0 12px;color:var(--ink);
+}
+.verb h3::first-letter{color:var(--accent)}
+.verb p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+
+/* materials */
+.mats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mat{
+  position:relative;padding:30px 28px 26px;background:var(--glass);
+  border:1px solid var(--line);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+}
+.mat small{font-size:9px;font-weight:720;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-soft)}
+.mat h3{
+  font-family:'SoftwareTester7',monospace;font-weight:400;
+  font-size:clamp(26px,3.4vw,36px);margin:12px 0 10px;line-height:1;
+}
+.mat p{margin:0;font-size:14.5px;line-height:1.65;color:var(--muted);max-width:42ch}
+.mat .glow{
+  position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,111,59,.20),transparent 65%);pointer-events:none;
+}
+
+/* state + footer */
+.state-line{
+  margin-top:clamp(56px,8vw,96px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:30px 0;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:baseline;justify-content:space-between;
+}
+.state-line p{margin:0;font-size:16.5px;line-height:1.6;max-width:56ch}
+.state-line p b{color:var(--accent-soft);font-weight:650}
+.state-line .tag{font-size:9px;font-weight:720;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+footer{padding:34px 0 46px;color:var(--faint);font-size:12.5px;line-height:1.7}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+footer a:hover{color:var(--accent-soft);border-color:var(--accent)}
+footer .core{font-family:'GoldenGirdle',serif;color:var(--accent-soft);font-size:14px}
+
+@media(max-width:900px){
+  .verbs{grid-template-columns:repeat(2,1fr)}
+  .verb:last-child{grid-column:1 / -1}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  .mats{grid-template-columns:1fr}
+  .verbs{grid-template-columns:1fr}
+  .spec{margin-right:16px;padding-right:16px}
+  .brand .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="https://cr8fconclave.com/"><span class="hide-s">the</span><span class="core">CR8F</span><span class="hide-s">conclave</span> <b>&nbsp;_creativeStudio</b></a>
+    <span class="state-chip"><i></i>In development</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="kicker">Extraction game &nbsp;/&nbsp; seam-running / reactive matter</p>
+    <h1>belt<span class="ember">M1N3R</span></h1>
+    <p class="lede">Seam-running through rock that pushes back. <span>As a seam-runner you cut routes through unstable, reactive mineral bodies, weaponize pressure and flow, and decide how much risk to spend for ore, salvage and survival. Reactive matter is the Belt's law — and the route is the game.</span></p>
+    <div class="spec-strip" role="list" aria-label="beltM1N3R at a glance">
+      <div class="spec" role="listitem"><small>Role</small><strong>Seam-runner</strong></div>
+      <div class="spec" role="listitem"><small>Loop</small><strong>Read · cut · exploit · risk · escape</strong></div>
+      <div class="spec" role="listitem"><small>Matter</small><strong>Reactive seams</strong></div>
+      <div class="spec" role="listitem"><small>State</small><strong>In development</strong></div>
+    </div>
+
+    <div class="plate">
+      <figure>
+        <div class="frame"><img src="assets/beltm1n3r-cover.jpg" alt="A seam-runner cutting into a reactive seam, sparks flying, the Belt tower behind"></div>
+        <figcaption><b>Key art</b> The seam-runner, visor fogged, sun patch on the sleeve</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- THE RUN -->
+  <section aria-labelledby="run-h">
+    <div class="sec-head"><span class="no">01</span><h2 id="run-h">The run</h2></div>
+    <p class="sec-sub">One descent, five decisions. The loop is the whole game — every verb is a choice the seam makes you pay for.</p>
+    <div class="verbs">
+      <article class="verb">
+        <span class="step">Step one</span>
+        <h3>Read</h3>
+        <p>Every seam announces itself before it moves. Pressure, flow, temper — the rock tells you what it wants to do, if you're listening.</p>
+      </article>
+      <article class="verb">
+        <span class="step">Step two</span>
+        <h3>Cut</h3>
+        <p>You don't follow the Belt. You open it — one stressed line at a time, tether set, brace placed, route made where none was.</p>
+      </article>
+      <article class="verb">
+        <span class="step">Step three</span>
+        <h3>Exploit</h3>
+        <p>The seam's pressure is a tool once you stop fighting it. What the rock pushes with, the runner works with.</p>
+      </article>
+      <article class="verb">
+        <span class="step">Step four</span>
+        <h3>Risk</h3>
+        <p>Greed is a decision, not an accident. Every extra haul is priced in pressure before you take it — decide how greedy to get.</p>
+      </article>
+      <article class="verb">
+        <span class="step">Step five</span>
+        <h3>Escape</h3>
+        <p>The way out is the route you left standing. Get the take home before the seam finishes the argument.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section aria-labelledby="mat-h">
+    <div class="sec-head"><span class="no">02</span><h2 id="mat-h">The materials</h2></div>
+    <p class="sec-sub">Four bodies worth the trip down. Each one obeys the same law — it reacts — and each one reacts differently.</p>
+    <div class="mats">
+      <article class="mat">
+        <span class="glow"></span>
+        <small>Specimen 01 · Yield</small>
+        <h3>HuskOre</h3>
+        <p>The Belt's common take. Light in the pan, stubborn in the seam — it pays the runner who doesn't rush it.</p>
+      </article>
+      <article class="mat">
+        <span class="glow"></span>
+        <small>Specimen 02 · Fuel</small>
+        <h3>Shivercoal</h3>
+        <p>Sits cold until it's disturbed, then it shivers with everything it was holding. Handle it like it's already angry.</p>
+      </article>
+      <article class="mat">
+        <span class="glow"></span>
+        <small>Specimen 03 · Glass</small>
+        <h3>Strainglass</h3>
+        <p>Forms where pressure learned patience. Clear, brittle, and honest — it shows its stress long before it breaks.</p>
+      </article>
+      <article class="mat">
+        <span class="glow"></span>
+        <small>Specimen 04 · Salt</small>
+        <h3>Ventsalt</h3>
+        <p>Crusts the vents where the Belt exhales. Worth little on its own; where the flow turns, it's the tell that matters.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CUT 12 -->
+  <section aria-labelledby="cut-h">
+    <div class="sec-head"><span class="no">03</span><h2 id="cut-h">In the seam</h2></div>
+    <p class="sec-sub">CUT 12, route stressed — the runner cutting above the Belt, the seam answering back.</p>
+    <div class="plate" style="margin-top:0">
+      <figure>
+        <div class="frame"><img src="assets/beltm1n3r-gameplay.jpg" alt="beltM1N3R in play — CUT 12, route stressed: the seam-runner cutting a seam above the Belt"></div>
+        <figcaption><b>CUT 12</b> Route stressed · cutting above the Belt</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATE -->
+  <div class="state-line">
+    <p><b>beltM1N3R is in development</b> at theCR8Fconclave — an industrial-mythic extraction game about reading rock that reads you back.</p>
+    <span class="tag">theCR8Fconclave · _creativeStudio</span>
+  </div>
+
+  <footer>
+    <div class="row">
+      <span>beltM1N3R — part of <a href="https://cr8fconclave.com/">the<span class="core">CR8F</span>conclave</a> _creativeStudio.</span>
+      <a href="https://cr8fconclave.com/">cr8fconclave.com</a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
